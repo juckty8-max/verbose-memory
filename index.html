@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cʀᴏss_Zx_ Topup - Professional Shop</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: #4a148c; color: #0000ff; padding-bottom: 90px; position: relative; }
+
+        header { background: white; padding: 15px 12px; text-align: center; border-bottom: 1px solid #ddd; box-shadow: 0 2px 10px rgba(0,0,0,0.2); position: relative; }
+        header h1 { font-size: 22px; color: #0000ff; margin-bottom: 8px; }
+
+        .user-status-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: #eee; 
+            padding: 8px 10px; 
+            border-radius: 6px; 
+            font-size: 11px; 
+            margin-top: 5px; 
+            color: #333;
+            gap: 5px;
+        }
+        
+        .user-info-name {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 40%;
+            font-weight: bold;
+        }
+
+        .user-info-balance {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .logout-btn { background: #d32f2f; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: bold; flex-shrink: 0; }
+
+        .balance-badge { background: #ffeb3b; color: #000; padding: 3px 6px; border-radius: 8px; font-weight: bold; font-size: 11px; white-space: nowrap; display: inline-block; }
+
+        .section-title { padding: 15px 15px 5px; font-size: 16px; font-weight: bold; color: #ffffff; display: flex; align-items: center; gap: 8px; }
+        .step { background: #ffeb3b; color: #000; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+        .grid-container { padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        .pkg-card { background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; position: relative; }
+        .pkg-card::before { content: ''; width: 14px; height: 14px; background-color: #ffffff; border: 2px solid #b0bec5; border-radius: 50%; display: inline-block; margin-right: 8px; flex-shrink: 0; transition: 0.2s; }
+
+        .pkg-card.active { border: 3px solid #0000ff; background-color: #e3f2fd; }
+        .pkg-card.active::before { background-color: red; border-color: red; }
+        .pkg-card.active .pkg-name, .pkg-card.active .pkg-price { color: #0000ff !important; }
+
+        .pkg-card.out-of-stock { opacity: 0.55; cursor: not-allowed; border: 1px dashed red; background-color: #ffebee; }
+        .pkg-card.out-of-stock::before { background-color: #777; border-color: #777; }
+        .pkg-card.out-of-stock .pkg-name { color: #555 !important; }
+        .pkg-card.out-of-stock .pkg-price { color: red !important; font-weight: bold; }
+
+        .pkg-name { font-size: 12px; font-weight: bold; color: #0000ff; text-align: left; flex-grow: 1; }
+        .pkg-price { font-size: 14px; color: #d32f2f; font-weight: bold; }
+
+        .mystery-container { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .mystery-card { background: #fffde7; border: 2px dashed #ff9800; border-radius: 12px; padding: 15px; cursor: pointer; transition: 0.2s; position: relative; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .mystery-card::before { content: '🎁'; font-size: 20px; position: absolute; right: 15px; top: 15px; }
+        .mystery-card.active { border: 3px solid #e65100; background-color: #fff3e0; }
+        .mystery-title { font-size: 15px; font-weight: bold; color: #e65100; }
+        .mystery-details { font-size: 12px; color: #e65100; font-weight: bold; line-height: 1.4; padding-right: 30px; }
+        .mystery-price { font-size: 16px; color: #d32f2f; font-weight: bold; margin-top: 5px; align-self: flex-start; background: #ffe082; padding: 2px 8px; border-radius: 5px; }
+
+        .input-box { background: white; margin: 15px; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #0000ff; }
+        input, select { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #0000ff; border-radius: 8px; font-size: 16px; outline: none; color: #0000ff; background: white; }
+        
+        .rules-card-box { background: #fffde7; padding: 15px; border-radius: 10px; border: 2px dashed #f44336; margin-bottom: 15px; font-size: 12px; color: #d32f2f; line-height: 1.5; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
+        .payment-box { background: #f3e5f5; padding: 12px; border-radius: 8px; border-left: 5px solid #0000ff; margin-bottom: 10px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; color: #0000ff; }
+        .copy-btn { background: #0000ff; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 11px; }
+
+        .contact-link { flex: 1; color: white; text-decoration: none; padding: 12px 5px; border-radius: 8px; font-weight: bold; text-align: center; display: inline-block; font-size: 14px; border: none; cursor: pointer; }
+
+        #welcomeOverlay, #adminOverlay, #authOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .popup-card { background: white; width: 85%; max-width: 400px; padding: 25px; border-radius: 15px; text-align: center; color: #0000ff; max-height: 85vh; overflow-y: auto; }
+        .close-popup-btn { background: #4a148c; color: white; border: none; padding: 10px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+
+        .toast-notification { position: fixed; top: -120px; left: 50%; transform: translateX(-50%); background: #ffeb3b; color: #000; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999; transition: top 0.4s ease; text-align: center; border: 2px solid #000; width: 90%; max-width: 380px; }
+        .toast-notification.show { top: 20px; }
+
+        .admin-trigger { text-align: center; margin-top: 20px; }
+        .admin-trigger button { background: none; border: none; color: #fff; font-size: 12px; cursor: pointer; opacity: 0.5; }
+        .admin-section { border-bottom: 2px dashed #ccc; padding-bottom: 15px; margin-bottom: 15px; }
+        .admin-panel-btn { color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 5px; width: 100%; }
+        
+        .toggle-auth-link { color: #4a148c; font-weight: bold; text-decoration: underline; cursor: pointer; font-size: 13px; display: inline-block; margin-top: 10px; }
+
+        /* 📱 ৫টি ট্যাবের জন্য রেসপন্সিভ ডিজাইন */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; align-items: center; padding: 6px 0; box-shadow: 0 -3px 12px rgba(0,0,0,0.2); z-index: 999; border-top: 2px solid #4a148c; }
+        .nav-btn { background: none; border: none; color: #4a148c; font-size: 11px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 20%; padding: 6px 0; transition: 0.2s; }
+        .nav-btn.active { color: #0000ff; background: #e3f2fd; border-radius: 10px; margin: 0 1px; }
+        .nav-icon { font-size: 18px; }
+
+        .order-card { background: white; border-radius: 12px; padding: 15px; margin: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); border-left: 5px solid #25d366; color: #333; text-align: left; }
+        .order-card h4 { color: #4a148c; font-size: 14px; margin-bottom: 6px; border-bottom: 1px dashed #ddd; padding-bottom: 4px; display: flex; justify-content: space-between; }
+        .order-card p { font-size: 13px; margin-bottom: 5px; color: #4a148c; font-weight: 500; }
+        .order-card .order-time { font-size: 11px; color: #777; text-align: right; margin-top: 8px; font-weight: bold; }
+
+        .profile-card { background: white; margin: 15px; padding: 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); text-align: center; color: #4a148c; }
+        .profile-info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #ddd; font-size: 14px; font-weight: bold; }
+        
+        .profile-image-container { position: relative; width: 100px; height: 100px; margin: 0 auto 15px; }
+        .profile-pic { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #4a148c; background: #eee; display: block; }
+        .upload-photo-label { display: inline-block; background: #4a148c; color: white; padding: 5px 12px; font-size: 11px; border-radius: 20px; cursor: pointer; margin-top: 8px; font-weight: bold; transition: 0.2s; }
+        .upload-photo-label:hover { background: #0000ff; }
+    </style>
+</head>
+<body>
+
+<div id="copyToast" class="toast-notification">নাম্বার কপি হয়েছে</div>
+
+<div id="authOverlay" style="display: none;">
+    <div class="popup-card">
+        <div id="loginFormSection">
+            <h2 style="margin-bottom: 15px; color: #4a148c;">🔐 Login Account</h2>
+            <label style="text-align: left; color:#4a148c;">আপনার নাম (Username):</label>
+            <input type="text" id="loginUsername" placeholder="সঠিক নাম দিন (যেমন আছে তেমন)">
+            <label style="text-align: left; color:#4a148c;">পাসওয়ার্ড (Password):</label>
+            <input type="password" id="loginPassword" placeholder="আপনার পাসওয়ার্ড দিন">
+            <button class="admin-panel-btn" style="background: #4a148c;" onclick="handleLogin()">লগইন করুন</button>
+            <span class="toggle-auth-link" onclick="toggleAuthView(true)">নতুন একাউন্ট খুলুন (Create Account)</span>
+        </div>
+
+        <div id="registerFormSection" style="display: none;">
+            <h2 style="margin-bottom: 15px; color: #2e7d32;">📝 Create New Account</h2>
+            <label style="text-align: left; color:#2e7d32;">একটি নাম দিন (Username):</label>
+            <input type="text" id="regUsername" placeholder="যেমন: Arafat বা Arafat 3526">
+            <label style="text-align: left; color:#2e7d32;">একটি পাসওয়ার্ড দিন:</label>
+            <input type="password" id="regPassword" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড">
+            <button class="admin-panel-btn" style="background: #2e7d32;" onclick="handleRegister()">একাউন্ট তৈরি করুন</button>
+            <span class="toggle-auth-link" style="color: #2e7d32;" onclick="toggleAuthView(false)">আগের একাউন্ট আছে? লগইন করুন</span>
+        </div>
+    </div>
+</div>
+
+<div id="welcomeOverlay" style="display: none;">
+    <div class="popup-card">
+        <h2>আসসালামু আলাইকুম</h2>
+        <p>আপনারা আমাদের কাছ থেকে কম দামে Free Fire id dimond Top up করতে পারবেন।<br><br>
+        <span style="color: red; font-weight: bold;">সতর্কতা ⚠️⛔</span> মা বাবার বা ফ্যামেলির পকেট থেকে টাকা💰 চুরি করে Top up করলে Cʀᴏss_Zx_ কোন দায়িবার নিবে না 🚫⛔।</p>
+        <button id="closeBtn" class="close-popup-btn">ঠিক আছে</button>
+    </div>
+</div>
+
+<div id="adminOverlay" style="display: none;">
+    <div class="popup-card" style="text-align: left;">
+        <h3 style="text-align: center; margin-bottom: 15px; color: #4a148c;">⚙️ Admin Control Panel</h3>
+        
+        <div class="admin-section">
+            <h4 style="color: #4a148c; margin-bottom: 8px;">💰 কাস্টমারের ইউজারনেম দিয়ে টাকা যোগ করুন:</h4>
+            <label style="color: #4a148c;">কাস্টমারের ইউজারনেম (Username):</label>
+            <input type="text" id="adminTargetUsername" placeholder="যেমন: Jihad gaming বা Arafat">
+            <label style="color: #4a148c;">কত টাকা পাঠাবেন (Amount):</label>
+            <input type="number" id="adminBalanceAmount" placeholder="টাকার পরিমাণ লিখুন">
+            <button class="admin-panel-btn" style="background: #2e7d32;" onclick="adjustUserBalanceByUsername()">ব্যালেন্স আপডেট করুন</button>
+        </div>
+
+        <div class="admin-section">
+            <label style="color: #4a148c;">প্যাকেজের নাম দিন:</label>
+            <input type="text" id="newPkgName" placeholder="যেমন: 50 Dimond=">
+            <label style="color: #4a148c;">প্যাকেজের দাম (আউট অফ স্টক করতে out of stock লিখুন):</label>
+            <input type="text" id="newPkgPrice" placeholder="যেমন: 40 BDT বা out of stock">
+            <button class="admin-panel-btn" style="background: #2e7d32;" onclick="addPackage()">প্যাকেজ যোগ করুন</button>
+        </div>
+
+        <div class="admin-section">
+            <label style="color: #4a148c;">প্যাকেজ নির্বাচন করুন:</label>
+            <select id="editPkgSelect" onchange="loadPkgToFields()"></select>
+            
+            <label style="color: #4a148c;">প্যাকেজের নাম পরিবর্তন:</label>
+            <input type="text" id="editPkgName">
+            
+            <label style="color: #4a148c;">দাম পরিবর্তন (আউট অফ স্টক করতে out of stock লিখুন):</label>
+            <input type="text" id="editPkgPrice">
+            
+            <div style="display: flex; gap: 10px;">
+                <button class="admin-panel-btn" style="background: #0000ff;" onclick="updatePackage()">আপডেট করুন</button>
+                <button class="admin-panel-btn" style="background: #d32f2f;" onclick="deletePackage()">রিমুভ করুন</button>
+            </div>
+        </div>
+
+        <div>
+            <h4 style="color: #4a148c; margin-bottom: 10px; text-align: center;">🔐 পাসওয়ার্ড পরিবর্তন করুন</h4>
+            <label style="color: #4a148c;">পুরানো পাসওয়ার্ড দিন:</label>
+            <input type="password" id="oldAdminPass" placeholder="বর্তমান পাসওয়ার্ড দিন">
+            <label style="color: #4a148c;">নতুন পাসওয়ার্ড দিন:</label>
+            <input type="password" id="newAdminPass" placeholder="নতুন পাসওয়ার্ড লিখুন">
+            <button class="admin-panel-btn" style="background: #e67e22;" onclick="changeAdminPassword()">পাসওয়ার্ড আপডেট করুন</button>
+        </div>
+
+        <button class="close-popup-btn" style="width: 100%; background: #333;" onclick="closeAdmin()">বন্ধ করুন</button>
+    </div>
+</div>
+
+<header>
+    <h1>Cʀᴏss_Zx_ TOPUP</h1>
+    <div class="user-status-bar" id="userStatusBar" style="display: none;">
+        <div class="user-info-name">
+            <span>👤</span>
+            <span id="loggedInUser">loading...</span>
+        </div>
+        <div class="user-info-balance">
+            <span>💰 ব্যালেন্স:</span>
+            <span class="balance-badge"><span id="userBalanceDisplay">0</span> BDT</span>
+        </div>
+        <button class="logout-btn" onclick="handleLogOut()">Log Out</button>
+    </div>
+</header>
+
+<!-- 🏠 হোম ট্যাব সেকশন -->
+<div id="homeTabSection">
+    <div class="section-title"><div class="step">1</div> ডায়মন্ড প্যাকেজ সিলেক্ট করুন</div>
+    <div id="packageList" class="grid-container"></div>
+
+    <div class="section-title"><div class="step">🎁</div> লাকি মিষ্টি বক্স (Mystery Box)</div>
+    <div class="mystery-container">
+        <div class="mystery-card" onclick="selectMysteryBox('25 টাকার মিষ্টি বক্স', 25, this)">
+            <span class="mystery-title">২৫ টাকার মিষ্টি বক্স</span>
+            <span class="mystery-details">থাকছে: সর্বনিম্ন ১টা ওউইকলি, ১০০ dimond অথবা ২৫ dimond</span>
+            <span class="mystery-price">25 BDT</span>
+        </div>
+        <div class="mystery-card" onclick="selectMysteryBox('১০০ টাকার মিষ্টি বক্স', 100, this)">
+            <span class="mystery-title">১০০ টাকার মিষ্টি বক্স</span>
+            <span class="mystery-details">থাকছে: সর্বনিম্ন ৫টা উইকলি, ১১৫ dimond অথবা ১০০০ dimond</span>
+            <span class="mystery-price">100 BDT</span>
+        </div>
+        <div class="mystery-card" onclick="selectMysteryBox('৪৯৯ টাকার মিষ্টি বক্স', 499, this)">
+            <span class="mystery-title">৪৯৯ টাকার মিষ্টি বক্স</span>
+            <span class="mystery-details">থাকছে: সর্বনিম্ন ১০টা উইকলি, ৫টা মান্থলি অথবা ৬১০ dimond</span>
+            <span class="mystery-price">499 BDT</span>
+        </div>
+    </div>
+
+    <div class="section-title"><div class="step">2</div> অর্ডার কনফার্ম করুন</div>
+    <div class="input-box">
+        <div class="rules-card-box">  
+            <div style="text-align: center; font-size: 14px; margin-bottom: 8px;">🛑🚫 অর্ডারের নিয়ম 🚫⬇️</div>
+            ডায়মন্ড অথবা মিষ্টি বক্স অর্ডার করার জন্য—উপরে আপনার পছন্দের প্যাকেজটি সিলেক্ট করুন। তারপর নিচে আপনার প্লেয়ার আইডি (UID) দিয়ে অর্ডার সাবমিট করুন। অর্ডার সাবমিট করলে আপনার একাউন্ট থেকে টাকা কেটে নেওয়া হবে।
+            <br><br>
+            <span style="color: #4a148c; display: block; text-align: center;">লেভেল আপ পাস এক আইডিতে একবার নেওয়া যাবে✅🤑</span>
+        </div>
+
+        <label>প্লেয়ার আইডি (Player ID / UID)</label>
+        <input type="text" id="playerID" placeholder="গেম ইউআইডি (UID) দিন">
+    </div>
+
+    <div style="margin: 15px; padding: 15px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+        <p style="font-weight: bold; margin-bottom: 10px; font-size: 13px; color: #4a148c;">সরাসরি হেল্পলাইন ও চ্যানেল:</p>
+        
+        <div class="payment-box" style="border-left-color: #25d366; background: #e8f5e9; margin-bottom: 10px;">
+            <span style="color: #2e7d32;">WhatsApp [<b>01779330020</b>]</span>
+            <button class="copy-btn" style="background: #25d366;" onclick="copyNumber('01779330020', 'whatsapp')">Copy</button>
+        </div>
+
+        <div class="payment-box" style="border-left-color: #2196f3; background: #e3f2fd; margin-bottom: 10px;">
+            <span style="color: #0d47a1;">imo [<b>01342697013</b>]</span>
+            <button class="copy-btn" style="background: #2196f3;" onclick="copyNumber('01342697013', 'imo')">Copy</button>
+        </div>
+
+        <div class="payment-box" style="border-left-color: #0088cc; background: #e1f5fe; margin-bottom: 0;">
+            <span style="color: #0288d1;">Telegram [<b>Cʀᴏss_Zx_ Group</b>]</span>
+            <button class="copy-btn" style="background: #0088cc;" onclick="window.location.href='https://t.me/+lGGA58RaNRQ5OTRl'">Join</button>
+        </div>
+    </div>
+
+    <div style="margin: 20px 15px; padding: 20px; background: #fff; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        <p style="font-weight: bold; margin-bottom: 15px; font-size: 15px; color: #0000ff;">ডায়মন্ড/মিষ্টি বক্স অর্ডার পাঠাতে নিচের যেকোনো একটিতে ক্লিক করুন:</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button onclick="sendOrder('imo')" class="contact-link" style="background: #2196f3;">IMO অর্ডার</button>
+            <button onclick="sendOrder('whatsapp')" class="contact-link" style="background: #25d366;">WhatsApp অর্ডার</button>
+            <button onclick="sendOrder('telegram')" class="contact-link" style="background: #0088cc;">Telegram অর্ডার</button>
+        </div>
+    </div>
+
+    <div class="admin-trigger">
+        <button onclick="checkAdminPass()">🔒 Admin Panel</button>
+    </div>
+</div>
+
+<!-- 💸 টাকা এড (Add Money) সেকশন -->
+<div id="addMoneyTabSection" style="display: none;">
+    <div class="section-title"><div class="step">💰</div> ব্যালেন্স বা টাকা এড করুন (Add Money)</div>
+    <div class="input-box" style="border: 2px solid #ffeb3b; background: #fffde7;">
+        <p style="font-weight: bold; color: #d32f2f; font-size: 13px; margin-bottom: 10px; text-align: center;">👇 নিচের নাম্বারে টাকা পাঠিয়ে এই ফর্মটি পূরণ করুন 👇</p>
+        
+        <div class="payment-box" style="background: #fff;">
+            <span>বিকাশ পার্সোনাল: <b>01886566723</b></span>
+            <button class="copy-btn" onclick="copyNumber('01886566723', 'default')">Copy</button>
+        </div>
+        <div class="payment-box" style="border-left-color: #ed1c24; background: #fff;">
+            <span>নগদ পার্সোনাল: <b>01342697013</b></span>
+            <button class="copy-btn" style="background: #ed1c24;" onclick="copyNumber('01342697013', 'default')">Copy</button>
+        </div>
+
+        <label style="margin-top: 10px;">১. কোন মেথডে টাকা পাঠিয়েছেন?</label>
+        <select id="addMoneyMethod">
+            <option value="বিকাশ (Bkash)">বিকাশ (Bkash)</option>
+            <option value="নগদ (Nagad)">নগদ (Nagad)</option>
+        </select>
+
+        <label>২. কত টাকা পাঠিয়েছেন? (Amount)</label>
+        <input type="number" id="addMoneyAmount" placeholder="টাকার পরিমাণ লিখুন (যেমন: ১০০)">
+
+        <label>৩. যে নাম্বার থেকে পাঠিয়েছেন (Last 4/6 Digits)</label>
+        <input type="text" id="addMoneySenderNumber" placeholder="আপনার বিকাশ/নগদ নাম্বারটি দিন">
+
+        <p style="font-size: 11px; color: #666; font-weight: bold; margin-bottom: 10px;">* টাকা এড করার রিকোয়েস্টটি সাবমিট করার পর এডমিন চেক করে ব্যালেন্স যোগ করে দেবে।</p>
+        
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button onclick="sendAddMoneyRequest('imo')" class="contact-link" style="background: #2196f3;">IMO রিকোয়েস্ট</button>
+            <button onclick="sendAddMoneyRequest('whatsapp')" class="contact-link" style="background: #25d366;">WhatsApp রিকোয়েস্ট</button>
+            <button onclick="sendAddMoneyRequest('telegram')" class="contact-link" style="background: #0088cc;">Telegram রিকোয়েস্ট</button>
+        </div>
+    </div>
+</div>
+
+<!-- 📞 সাহায্য (Helpline) সেকশন -->
+<div id="helpTabSection" style="display: none;">
+    <div class="section-title"><div class="step">📞</div> কাস্টমার সাহায্য কেন্দ্র (Helpline Support)</div>
+    <div class="input-box" style="text-align: center; border: 2px solid #4a148c;">
+        <h3 style="color: #d32f2f; margin-bottom: 12px; font-size: 18px;">📞 Helpline hotline</h3>
+        <p style="font-size: 14px; margin-bottom: 25px; color: #4a148c; font-weight: bold; line-height: 1.5;">আমাদের সাথে যেকোনো সমস্যায় সরাসরি লাইভ চ্যাটে যোগাযোগ করতে নিচের বোতামগুলোতে ক্লিক করুন:</p>
+        
+        <button onclick="redirectToImo()" class="admin-panel-btn" style="background: #2196f3; margin-bottom: 15px; padding: 14px; font-size: 16px;">💬 Open IMO Live Chat</button>
+        <button onclick="redirectToMessenger()" class="admin-panel-btn" style="background: #0078FF; margin-bottom: 10px; padding: 14px; font-size: 16px;">⚡ Open FB Messenger</button>
+    </div>
+</div>
+
+<!-- 📋 অর্ডার হিস্ট্রি সেকশন -->
+<div id="ordersTabSection" style="display: none;">
+    <div class="section-title"><div class="step">📋</div> আপনার অর্ডারসমূহ (Order History)</div>
+    <div id="orderHistoryContainer"></div>
+</div>
+
+<!-- 👤 প্রোফাইল সেকশন -->
+<div id="profileTabSection" style="display: none;">
+    <div class="section-title"><div class="step">👤</div> আপনার প্রোফাইল (My Profile)</div>
+    <div class="profile-card">
+        <div class="profile-image-container">
+            <img id="userProfilePic" class="profile-pic" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a148c'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Profile Picture">
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="uploadProfilePhoto()">
+        <label for="photoInput" class="upload-photo-label">📷 ফটো পরিবর্তন করুন (Max 5MB)</label>
+
+        <h2 id="profileNameDisplay" style="margin-top: 15px; margin-bottom: 15px;">User Name</h2>
+        
+        <div class="profile-info-row">
+            <span>💰 কারেন্ট ব্যালেন্স:</span>
+            <span style="color: #d32f2f;"><span id="profileBalanceDisplay">0</span> BDT</span>
+        </div>
+        
+        <div class="profile-info-row">
+            <span>📊 মোট অর্ডার সংখ্যা:</span>
+            <span id="profileTotalOrders">0 টি</span>
+        </div>
+    </div>
+</div>
+
+<!-- 📱 নিচের সংশোধিত নেভিগেশন বার (৫টি ডেডিকেটেড বোতাম) -->
+<div class="bottom-nav">
+    <button id="homeNavBtn" class="nav-btn active" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span>হোম</span>
+    </button>
+    <button id="addMoneyNavBtn" class="nav-btn" onclick="switchTab('addmoney')">
+        <span class="nav-icon">💵</span>
+        <span>টাকা এড</span>
+    </button>
+    <button id="helpNavBtn" class="nav-btn" onclick="switchTab('help')">
+        <span class="nav-icon">📞</span>
+        <span>সাহায্য</span>
+    </button>
+    <button id="ordersNavBtn" class="nav-btn" onclick="switchTab('orders')">
+        <span class="nav-icon">📋</span>
+        <span>অর্ডার</span>
+    </button>
+    <button id="profileNavBtn" class="nav-btn" onclick="switchTab('profile')">
+        <span class="nav-icon">👤</span>
+        <span>প্রোফাইল</span>
+    </button>
+</div>
+
+<script>
+    document.getElementById('closeBtn').onclick = function() {
+        document.getElementById('welcomeOverlay').style.display = 'none';
+    };
+
+    function copyNumber(num, type) {
+        navigator.clipboard.writeText(num).then(() => {
+            const toast = document.getElementById('copyToast');
+            if(type === 'whatsapp') {
+                toast.innerText = "WhatsApp নাম্বার সফলভাবে কপি করা হয়েছে ✅";
+            } else if(type === 'imo') {
+                toast.innerText = "imo নাম্বার সফলভাবে কপি করা হয়েছে ✅";
+            } else {
+                toast.innerText = "নাম্বার কপি হয়েছে: " + num;
+            }
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        });
+    }
+
+    function redirectToImo() {
+        const textStr = `আসসালামু আলাইকুম, আমার সাহায্য লাগবে।`;
+        const textEncoded = encodeURIComponent(textStr);
+        window.location.href = `intent:#Intent;scheme=imo;package=com.imo.android.imoim;S.phone_number=8801342697013;S.text=${textEncoded};end`;
+        setTimeout(function() {
+            window.location.href = `https://imo.onelink.me/651080838/imochat?id=8801342697013&text=${textEncoded}`;
+        }, 2000);
+    }
+
+    function redirectToMessenger() {
+        window.location.href = `https://m.me/Cross_Zx_TopUp`; 
+    }
+
+    const initialItems = [
+        { n: "Weekly Membership=", p: "155 BDT" }, { n: "Monthly Membership=", p: "755 BDT" },
+        { n: "Weekly Lite=", p: "45 BDT" }, { n: "25 Dimond=", p: "20 BDT" },
+        { n: "50 Dimond=", p: "40 BDT" }, { n: "100 Dimond=", p: "75 BDT" },
+        { n: "115 Dimond=", p: "80 BDT" }, { n: "240 Dimond=", p: "155 BDT" },
+        { n: "355 Dimond=", p: "235 BDT" }, { n: "505 Dimond=", p: "330 BDT" },
+        { n: "610 Dimond=", p: "385 BDT" }, { n: "850 Dimond=", p: "535 BDT" },
+        { n: "1090 Dimond=", p: "695 BDT" }, { n: "1240 Dimond=", p: "780 BDT" },
+        { n: "Lvl 6 (120 Dimond)", p: "50 BDT" }, { n: "Lvl 10 (200 Dimond)", p: "80 BDT" },
+        { n: "Lvl 15 (200 Dimond)", p: "80 BDT" }, { n: "Lvl 20 (200 Dimond)", p: "80 BDT" },
+        { n: "Lvl 25 (200 Dimond)", p: "80 BDT" }, { n: "Lvl 30 (350 Dimond)", p: "110 BDT" }
+    ];
+
+    let items = JSON.parse(localStorage.getItem('shop_items')) || initialItems;
+    let currentPassword = localStorage.getItem('admin_password') || "22034";
+    let selectedPkgName = "";
+    let selectedPkgPrice = 0;
+    
+    let registeredUsers = JSON.parse(localStorage.getItem('registered_users')) || {};
+    let currentUser = localStorage.getItem('current_user_name') || "";
+
+    // 🔄 ৫টি ট্যাবের সুইচার মেথড
+    function switchTab(tab) {
+        document.getElementById('homeTabSection').style.display = 'none';
+        document.getElementById('addMoneyTabSection').style.display = 'none';
+        document.getElementById('helpTabSection').style.display = 'none';
+        document.getElementById('ordersTabSection').style.display = 'none';
+        document.getElementById('profileTabSection').style.display = 'none';
+        
+        document.getElementById('homeNavBtn').classList.remove('active');
+        document.getElementById('addMoneyNavBtn').classList.remove('active');
+        document.getElementById('helpNavBtn').classList.remove('active');
+        document.getElementById('ordersNavBtn').classList.remove('active');
+        document.getElementById('profileNavBtn').classList.remove('active');
+
+        if (tab === 'home') {
+            document.getElementById('homeTabSection').style.display = 'block';
+            document.getElementById('homeNavBtn').classList.add('active');
+        } else if (tab === 'addmoney') {
+            document.getElementById('addMoneyTabSection').style.display = 'block';
+            document.getElementById('addMoneyNavBtn').classList.add('active');
+        } else if (tab === 'help') {
+            document.getElementById('helpTabSection').style.display = 'block';
+            document.getElementById('helpNavBtn').classList.add('active');
+        } else if (tab === 'orders') {
+            document.getElementById('ordersTabSection').style.display = 'block';
+            document.getElementById('ordersNavBtn').classList.add('active');
+            renderOrderHistory();
+        } else if (tab === 'profile') {
+            document.getElementById('profileTabSection').style.display = 'block';
+            document.getElementById('profileNavBtn').classList.add('active');
+            renderProfileData();
+        }
+    }
+
+    function checkLoginStatus() {
+        if (!currentUser) {
+            document.getElementById('authOverlay').style.display = 'flex';
+            document.getElementById('userStatusBar').style.display = 'none';
+            toggleAuthView(false);
+        } else {
+            document.getElementById('authOverlay').style.display = 'none';
+            document.getElementById('userStatusBar').style.display = 'flex';
+            document.getElementById('loggedInUser').innerText = currentUser;
+            
+            let currentBalance = registeredUsers[currentUser].balance || 0;
+            document.getElementById('userBalanceDisplay').innerText = currentBalance;
+            
+            if(!sessionStorage.getItem('welcomeShown')) {
+                document.getElementById('welcomeOverlay').style.display = 'flex';
+                sessionStorage.setItem('welcomeShown', 'true');
+            }
+            switchTab('home');
+        }
+    }
+
+    function handleRegister() {
+        const user = document.getElementById('regUsername').value.trim();
+        const pass = document.getElementById('regPassword').value.trim();
+
+        if(!user || !pass) {
+            alert("দয়া করে নাম এবং পাসওয়ার্ড দুটি বক্সই পূরণ করুন!");
+            return;
+        }
+        if(pass.length < 4) {
+            alert("পাসওয়ার্ডটি অন্তত ৪ সংখ্যার হতে হবে!");
+            return;
+        }
+        if(registeredUsers[user]) {
+            alert(`❌ এই নামে অলরেডি একাউন্ট তৈরি করা আছে! অন্য কোনো নাম ব্যবহার করুন।`);
+            return;
+        }
+
+        registeredUsers[user] = { password: pass, balance: 0, photo: "", orders: [] };
+        localStorage.setItem('registered_users', JSON.stringify(registeredUsers));
+        currentUser = user;
+        localStorage.setItem('current_user_name', currentUser);
+        alert(`🎉 একাউন্ট খোলা সফল হয়েছে!\n👤 ইউজারনেম: ${user}`);
+        checkLoginStatus();
+    }
+
+    function handleLogin() {
+        const user = document.getElementById('loginUsername').value.trim();
+        const pass = document.getElementById('loginPassword').value.trim();
+
+        if(!user || !pass) {
+            alert("দয়া করে নাম এবং পাসওয়ার্ড দিন!");
+            return;
+        }
+
+        if(registeredUsers[user] && registeredUsers[user].password === pass) {
+            currentUser = user;
+            localStorage.setItem('current_user_name', currentUser);
+            alert("✅ লগইন সফল হয়েছে!");
+            checkLoginStatus();
+        } else {
+            alert("❌ ভুল নাম অথবা পাসওয়ার্ড! বড় হাতের/ছোট হাতের অক্ষর বা স্পেস ঠিকভাবে দিন।");
+        }
+    }
+
+    function handleLogOut() {
+        localStorage.removeItem('current_user_name');
+        currentUser = "";
+        sessionStorage.removeItem('welcomeShown');
+        checkLoginStatus();
+    }
+
+    function adjustUserBalanceByUsername() {
+        const targetUser = document.getElementById('adminTargetUsername').value.trim();
+        const amount = parseFloat(document.getElementById('adminBalanceAmount').value);
+
+        if (!targetUser || isNaN(amount)) {
+            alert("ইউজারনেম এবং টাকার পরিমাণ সঠিকভাবে দিন!");
+            return;
+        }
+        if (!registeredUsers[targetUser]) {
+            alert(`❌ "${targetUser}" নামে কোনো কাস্টমার অ্যাকাউন্ট খুঁজে পাওয়া যায়নি! সঠিক ইউজারনেম টাইপ করুন।`);
+            return;
+        }
+
+        registeredUsers[targetUser].balance = (registeredUsers[targetUser].balance || 0) + amount;
+        localStorage.setItem('registered_users', JSON.stringify(registeredUsers));
+        alert(`✅ সফল!\n👤 কাস্টমার ইউজারনেম: ${targetUser}\n💵 অ্যাকাউন্টে ${amount} BDT যোগ করা হয়েছে।`);
+        
+        document.getElementById('adminTargetUsername').value = '';
+        document.getElementById('adminBalanceAmount').value = '';
+        checkLoginStatus();
+    }
+
+    function uploadProfilePhoto() {
+        const fileInput = document.getElementById('photoInput');
+        const file = fileInput.files[0];
+        
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) { 
+                alert("⚠️ ছবিটির সাইজ অনেক বড়! ৫ মেগাবাইটের চেয়ে ছোট ছবি আপলোড করুন।");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Image = e.target.result;
+                if (currentUser && registeredUsers[currentUser]) {
+                    try {
+                        registeredUsers[currentUser].photo = base64Image;
+                        localStorage.setItem('registered_users', JSON.stringify(registeredUsers));
+                        document.getElementById('userProfilePic').src = base64Image;
+                    } catch (error) {
+                        alert("❌ মেমরি ফুল হয়ে গেছে! ছোট সাইজের ছবি ট্রাই করুন।");
+                    }
+                }
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function renderProfileData() {
+        if(!currentUser) return;
+        const uData = registeredUsers[currentUser];
+        document.getElementById('profileNameDisplay').innerText = currentUser;
+        document.getElementById('profileBalanceDisplay').innerText = uData.balance || 0;
+        
+        let totalOrders = uData.orders ? uData.orders.length : 0;
+        document.getElementById('profileTotalOrders').innerText = totalOrders + " টি";
+
+        if (uData.photo && uData.photo !== "") {
+            document.getElementById('userProfilePic').src = uData.photo;
+        } else {
+            document.getElementById('userProfilePic').src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a148c'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+        }
+    }
+
+    function sendAddMoneyRequest(platform) {
+        const method = document.getElementById('addMoneyMethod').value;
+        const amount = document.getElementById('addMoneyAmount').value.trim();
+        const senderNum = document.getElementById('addMoneySenderNumber').value.trim();
+
+        if (!amount || !senderNum) {
+            alert("সব তথ্য সঠিকভাবে লিখুন!");
+            return;
+        }
+
+        const textStr = `--- 💰 Add Money Request 💰 ---\n👤 User Name: ${currentUser}\n💳 Method: ${method}\n💵 Amount: ${amount} BDT\n📞 Sender Number: ${senderNum}\n\n*অনুগ্রহ করে আমার ইউজারনেম চেক করে ব্যালেন্স এড করে দিন।*`;
+        const textEncoded = encodeURIComponent(textStr);
+
+        if (platform === 'whatsapp') {
+            window.location.href = `https://api.whatsapp.com/send?phone=8801779330020&text=${textEncoded}`;
+        } else if (platform === 'imo') {
+            window.location.href = `intent:#Intent;scheme=imo;package=com.imo.android.imoim;S.phone_number=8801342697013;S.text=${textEncoded};end`;
+            setTimeout(function() {
+                window.location.href = `https://imo.onelink.me/651080838/imochat?id=8801342697013&text=${textEncoded}`;
+            }, 2000);
+        } else if (platform === 'telegram') {
+            window.location.href = `https://t.me/+lGGA58RaNRQ5OTRl`;
+        }
+    }
+
+    function renderPackages() {
+        const listDiv = document.getElementById('packageList');
+        listDiv.innerHTML = "";
+        
+        items.forEach((item, index) => {
+            const card = document.createElement('div');
+            const checkPrice = item.p.toLowerCase().trim();
+            const isOOS = checkPrice === 'out of stock' || checkPrice === 'স্টক নাই';
+            
+            if (isOOS) {
+                card.className = 'pkg-card out-of-stock';
+                card.innerHTML = `<span class="pkg-name">${item.n}</span><span class="pkg-price">Out Of Stock</span>`;
+                card.onclick = function() { alert("দুঃখিত! এই প্যাকেজটি এখন আউট অফ স্টক আছে।"); };
+            } else {
+                card.className = 'pkg-card';
+                card.innerHTML = `<span class="pkg-name">${item.n}</span><span class="pkg-price">${item.p}</span>`;
+                card.onclick = function() {
+                    document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active'));
+                    document.querySelectorAll('.mystery-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    
+                    selectedPkgName = item.n;
+                    selectedPkgPrice = parseFloat(item.p) || 0;
+
+                    const toast = document.getElementById('copyToast');
+                    toast.innerText = `${item.n} ${item.p} সফলভাবে সিলেক্ট করা হয়েছে ✅`;
+                    toast.classList.add('show');
+                    setTimeout(() => { toast.classList.remove('show'); }, 3000);
+                };
+            }
+            listDiv.appendChild(card);
+        });
+
+        const select = document.getElementById('editPkgSelect');
+        select.innerHTML = "";
+        items.forEach((item, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.text = item.n + " (" + item.p + ")";
+            select.appendChild(opt);
+        });
+        loadPkgToFields();
+    }
+
+    function selectMysteryBox(boxName, boxPrice, element) {
+        document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.mystery-card').forEach(c => c.classList.remove('active'));
+        
+        element.classList.add('active');
+        selectedPkgName = boxName;
+        selectedPkgPrice = boxPrice;
+
+        const toast = document.getElementById('copyToast');
+        toast.innerText = `${boxName} সফলভাবে সিলেক্ট করা হয়েছে ✅`;
+        toast.classList.add('show');
+        setTimeout(() => { toast.classList.remove('show'); }, 3000);
+    }
+
+    function checkAdminPass() {
+        const pass = prompt("এডমিন পাসওয়ার্ড দিন:");
+        if (pass === currentPassword) {
+            document.getElementById('adminOverlay').style.display = 'flex';
+        } else if (pass !== null) {
+            alert("ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");
+        }
+    }
+
+    function closeAdmin() { document.getElementById('adminOverlay').style.display = 'none'; }
+
+    function loadPkgToFields() {
+        const index = document.getElementById('editPkgSelect').value;
+        if(items[index]) {
+            document.getElementById('editPkgName').value = items[index].n;
+            document.getElementById('editPkgPrice').value = items[index].p;
+        }
+    }
+
+    function addPackage() {
+        const name = document.getElementById('newPkgName').value.trim();
+        const price = document.getElementById('newPkgPrice').value.trim();
+        if(name && price) {
+            items.push({ n: name, p: price });
+            saveAndReload();
+            document.getElementById('newPkgName').value = '';
+            document.getElementById('newPkgPrice').value = '';
+            alert("প্যাকেজটি সফলভাবে যোগ করা হয়েছে!");
+        } else {
+            alert("দয়া করে নাম এবং দাম দুটি বক্সই পূরণ করুন!");
+        }
+    }
+
+    function updatePackage() {
+        const index = document.getElementById('editPkgSelect').value;
+        const name = document.getElementById('editPkgName').value.trim();
+        const price = document.getElementById('editPkgPrice').value.trim();
+        if(name && price) {
+            items[index].n = name;
+            items[index].p = price;
+            saveAndReload();
+            alert("প্যাকেজটি সফলভাবে আপডেট করা হয়েছে!");
+        } else {
+            alert("বক্স ফাঁকা রাখা যাবে না!");
+        }
+    }
+
+    function deletePackage() {
+        const index = document.getElementById('editPkgSelect').value;
+        if(confirm("আপনি কি নিশ্চিতভাবে এই প্যাকেজটি সম্পূর্ণ ডিলিট বা রিমুভ করতে চান?")) {
+            items.splice(index, 1);
+            saveAndReload();
+            alert("প্যাকেজটি সফলভাবে রিমুভ করা হয়েছে!");
+        }
+    }
+
+    function changeAdminPassword() {
+        const oldPass = document.getElementById('oldAdminPass').value.trim();
+        const newPass = document.getElementById('newAdminPass').value.trim();
+
+        if (!oldPass || !newPass) {
+            alert("পাসওয়ার্ড পরিবর্তনের জন্য দুটি বক্সই পূরণ করুন!");
+            return;
+        }
+        if (oldPass !== currentPassword) {
+            alert("আপনার দেওয়া পুরানো পাসওয়ার্ডটি ভুল!");
+            return;
+        }
+        if (newPass.length < 4) {
+            alert("নতুন পাসওয়ার্ডটি অন্তত ৪ ডিজিটের হতে হবে!");
+            return;
+        }
+
+        currentPassword = newPass;
+        localStorage.setItem('admin_password', currentPassword);
+        document.getElementById('oldAdminPass').value = '';
+        document.getElementById('newAdminPass').value = '';
+        alert("🔑 পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে!");
+    }
+
+    function saveAndReload() {
+        localStorage.setItem('shop_items', JSON.stringify(items));
+        renderPackages();
+    }
+
+    function renderOrderHistory() {
+        const container = document.getElementById('orderHistoryContainer');
+        container.innerHTML = "";
+        
+        let userOrders = registeredUsers[currentUser]?.orders || [];
+        
+        if(userOrders.length === 0) {
+            container.innerHTML = `<div style="text-align:center; color:white; margin-top:40px; font-weight:bold; font-size:15px;">আপনি এখনও কোনো অর্ডার করেননি! ❌</div>`;
+            return;
+        }
+        
+        userOrders.forEach(order => {
+            const card = document.createElement('div');
+            card.className = 'order-card';
+            card.innerHTML = `
+                <h4>🆔 অর্ডার আইডি: <b>${order.id}</b></h4>
+                <p>📦 <b>প্যাকেজ:</b> ${order.pkg}</p>
+                <p>💵 <b>অর্ডার এমাউন্ট:</b> ${order.price} BDT</p>
+                <p>🎮 <b>প্লেয়ার আইডি (UID):</b> ${order.uid}</p>
+                <div class="order-time">📅 ${order.date}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function toggleAuthView(showRegister) {
+        if(showRegister) {
+            document.getElementById('loginFormSection').style.display = 'none';
+            document.getElementById('registerFormSection').style.display = 'block';
+        } else {
+            document.getElementById('loginFormSection').style.display = 'block';
+            document.getElementById('registerFormSection').style.display = 'none';
+        }
+    }
+
+    function sendOrder(platform) {
+        const pID = document.getElementById('playerID').value.trim();
+
+        if (!selectedPkgName) { alert("প্যাকেজ অথবা মিষ্টি বক্স সিলেক্ট করুন!"); return; }
+        if (!pID) { alert("দয়া করে প্লেয়ার আইডি (UID) প্রদান করুন!"); return; }
+
+        let userBal = registeredUsers[currentUser].balance || 0;
+
+        if (userBal < selectedPkgPrice) {
+            alert(`❌ দুঃখিত! আপনার একাউনটে পর্যাপ্ত ব্যালেন্স নেই। দাম ${selectedPkgPrice} BDT, কিন্তু আপনার ব্যালেন্স আছে ${userBal} BDT।`);
+            return;
+        }
+
+        const uidTail = pID.length > 3 ? pID.slice(-3) : pID;
+        const randNum = Math.floor(1000 + Math.random() * 9000);
+        const orderID = `#CROSS-${uidTail}-${randNum}`;
+
+        const now = new Date();
+        const dateTimeStr = now.toLocaleDateString('en-GB') + ' | ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+        userBal = userBal - selectedPkgPrice;
+        registeredUsers[currentUser].balance = userBal;
+
+        if (!registeredUsers[currentUser].orders) {
+            registeredUsers[currentUser].orders = [];
+        }
+        registeredUsers[currentUser].orders.unshift({
+            id: orderID,
+            pkg: selectedPkgName,
+            price: selectedPkgPrice,
+            uid: pID,
+            date: dateTimeStr
+        });
+
+        localStorage.setItem('registered_users', JSON.stringify(registeredUsers));
+        document.getElementById('userBalanceDisplay').innerText = userBal;
+
+        const textStr = `--- New Order ---\n🆔 Order ID: ${orderID}\n👤 User Name: ${currentUser}\n📦 Item: ${selectedPkgName}\n💵 Order Amount: ${selectedPkgPrice} BDT\n💰 Remaining Balance: ${userBal} BDT\n🎮 Player ID (UID): ${pID}\n📅 Date & Time: ${dateTimeStr}\n\n*ব্যালেন্স থেকে টাকা কাটা হয়েছে, অর্ডারটি চেক করুন।*`;
+        const textEncoded = encodeURIComponent(textStr);
+
+        alert(`✅ সফলভাবে একাউনট থেকে ${selectedPkgPrice} BDT কেটে নেওয়া হয়েছে!\n🎯 আপনার অর্ডার আইডি: ${orderID}`);
+
+        if (platform === 'whatsapp') {
+            window.location.href = `https://api.whatsapp.com/send?phone=8801779330020&text=${textEncoded}`;
+        } else if (platform === 'imo') {
+            window.location.href = `intent:#Intent;scheme=imo;package=com.imo.android.imoim;S.phone_number=8801342697013;S.text=${textEncoded};end`;
+            setTimeout(function() {
+                window.location.href = `https://imo.onelink.me/651080838/imochat?id=8801342697013&text=${textEncoded}`;
+            }, 2000);
+        } else if (platform === 'telegram') {
+            window.location.href = `https://t.me/+lGGA58RaNRQ5OTRl`;
+        }
+    }
+
+    checkLoginStatus();
+    renderPackages();
+</script>
+
+</body>
+  </html>
